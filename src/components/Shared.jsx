@@ -97,6 +97,17 @@ export function Placeholder({ label, sx }) {
 
 const navItems = [['/', 'Home'], ['/#work', 'Work'], ['/#about', 'About'], ['/resume', 'Resume'], ['/#contact', 'Contact']];
 
+/** Small solid coral dot beside the "open to roles" status. */
+export function StatusDot() {
+  return (
+    <Box
+      component="span"
+      aria-hidden="true"
+      sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: colors.coral, flex: 'none' }}
+    />
+  );
+}
+
 function ThemeIcon() {
   // A circle, half filled: reads as "light / dark" in either scheme.
   return (
@@ -197,8 +208,8 @@ export function SiteNav() {
             <Box component="span" sx={{ typography: 'mono', color: colors.muted, display: { xs: 'none', sm: 'inline' } }}>Product design</Box>
           </Box>
           <Box sx={{ justifySelf: 'end', display: 'flex', alignItems: 'center', gap: '28px' }}>
-            <Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', typography: 'mono', color: colors.muted }}>
-              Open to roles
+            <Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: '8px', typography: 'mono', color: colors.muted }}>
+              <StatusDot /> Open to roles
             </Box>
             <ThemeToggle />
           </Box>
@@ -260,7 +271,7 @@ export function SiteNav() {
             ))}
             <div>
               <Box sx={{ typography: 'caption', color: colors.muted, mb: '6px' }}>Right now</Box>
-              <Box sx={{ typography: 'subtitle2' }}>Open to product designer roles</Box>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', typography: 'subtitle2' }}><StatusDot /> Open to product designer roles</Box>
             </div>
           </Box>
         </Container>
